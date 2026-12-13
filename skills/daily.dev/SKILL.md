@@ -692,11 +692,11 @@ daily.dev crops each image to fill its slot, so an image with the wrong shape lo
 Bigger is fine as long as the shape matches: daily.dev scales it down. Smaller looks blurry.
 
 Best practices:
-- **Profile photo:** the person's face, centred and filling most of the frame. Never a company logo.
-- **Profile cover:** decorative, with no text. The profile photo covers the bottom-left corner and phones keep only the middle half, so keep the subject in the centre.
+- **Profile photo:** the person's face, centered and filling most of the frame. Never a company logo.
+- **Profile cover:** decorative, with no text. The profile photo covers the bottom-left corner and phones keep only the middle half, so keep the subject in the center.
 - **Squad logo:** the logomark, not the full wordmark, inside the middle 70% so the circle does not clip it. Use a solid background: a transparent logo can vanish on the dark or light theme.
 - **Squad cover:** run the background to every edge, with no border or frame. Keep text to one short line, and keep text and logos inside the middle 60% of the width and 70% of the height. Leave the bottom-left corner clear: the squad logo sits over it. A 16:9 or 2:1 image loses its top and bottom, which cuts through text.
-- **Written post image:** the standard link preview size. Keep text large and centred, because feed cards are small.
+- **Written post image:** the standard link preview size. Keep text large and centered, because feed cards are small.
 
 ## Rate Limits
 
