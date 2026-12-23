@@ -1,6 +1,6 @@
 ---
 name: daily-dev-profile
-description: Make the user's daily.dev profile look credible to developers: a real photo, a clear headline, their current role, an About me, links and stack. Reads the profile first, fills what is empty or weak, and saves only after the user approves. Use when the user asks to set up, improve or complete their daily.dev profile, or when a daily.dev for Startups setup asks for it.
+description: 'Make the user''s daily.dev profile look credible to developers: a real photo, a clear headline, their current role, an About me, links and stack. Reads the profile first, fills what is empty or weak, and saves only after the user approves. Use when the user asks to set up, improve or complete their daily.dev profile, or when a daily.dev for Startups setup asks for it.'
 allowed-tools: Bash
 ---
 
