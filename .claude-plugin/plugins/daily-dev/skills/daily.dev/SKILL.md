@@ -413,6 +413,15 @@ POST /squads/{id}/posts - Publish to a squad as yourself: send url (and optional
 GET /squads/{id}/pending-posts - Posts waiting for approval in a squad that moderates posts. Moderators and admins see every pending post, members only their own.
   Params: limit(query): integer; cursor(query): endCursor from the previous page; id(path): Squad ID or handle
 
+GET /squads/{id}/muted-authors - Authors whose pending posts are hidden from the squad moderators, latest mute first. Squad moderators and admins only.
+  Params: limit(query): integer; cursor(query): endCursor from the previous page; id(path): Squad ID or handle
+
+PUT /squads/{id}/muted-authors/{userId} - Hide an author's pending and future posts from the squad moderation queue. The posts stay pending, the author keeps their membership and is not told. Squad moderators and admins only; moderators and admins cannot be muted.
+  Params: id(path): Squad ID or handle; userId(path): The author's user ID, they don't have to be a member
+
+DELETE /squads/{id}/muted-authors/{userId} - Bring a muted author's pending posts back to the squad moderation queue. Squad moderators and admins only.
+  Params: id(path): Squad ID or handle; userId(path): The author's user ID, they don't have to be a member
+
 POST /squads/{id}/pending-posts/moderate - Approve pending posts so they publish, or reject them with a reason. Squad moderators and admins only.
   Params: id(path): Squad ID or handle
   Body: ids, status (approved or rejected), rejectionReason (required when rejecting), message
