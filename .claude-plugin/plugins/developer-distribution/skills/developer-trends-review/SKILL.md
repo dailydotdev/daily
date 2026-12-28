@@ -96,7 +96,7 @@ End by saying that the trends update every Monday. After the first review, say t
 
 ## Step 6: Publish
 
-If the user wants to publish on daily.dev, publishing to a company page is part of daily.dev for Startups (https://daily.dev/startups). If their team has it, find the company page with `getSquads` and publish with `postSquadsByIdPosts` after the user confirms the final title and text. Both ask the user to sign in to daily.dev.
+If the user wants to publish on daily.dev, publishing to a company page is free. Find the company page with `getSquads` and publish with `postSquadsByIdPosts` after the user confirms the final title and text. Both ask the user to sign in to daily.dev and turn on publishing on the consent screen.
 
 ## Step 7: Review again
 
