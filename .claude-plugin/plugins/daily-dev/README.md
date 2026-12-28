@@ -31,7 +31,7 @@ What you get:
 - **`/daily-dev:daily-dev-routine` skill** — a daily or weekly brief of what is worth reading on daily.dev for what you are working on, run on a schedule.
 - **`/daily-dev:daily-dev-profile` skill** — makes your daily.dev profile credible: photo, headline, current role, About me, links and stack.
 - **For daily.dev for Startups companies** — `daily-dev-content-strategy` plans what your page publishes with you, `daily-dev-content-ideas` and `daily-dev-content-review` shape posts with your weekly intel, and `daily-dev-growth-routine` schedules a daily report on your page, posts and boosts, with reminders at the content cadence you choose and a weekly or monthly review against your strategy.
-- **Headlines** — rotating daily.dev headlines while you wait, in a band above the prompt with **Open** and **Hide**. Curated major headlines interleaved with the community's most-upvoted posts of the day, refreshed every 10 minutes, rotating every ~60 seconds. Headlines are clickable in terminals with hyperlink support (iTerm2, Kitty, WezTerm, Ghostty).
+- **Headlines** — rotating daily.dev headlines while you wait, in a band above the prompt with **Open** and **Hide**. Curated major headlines interleaved with the community's most-upvoted posts of the day, refreshed every 20 minutes, rotating every ~60 seconds. Headlines are clickable in terminals with hyperlink support (iTerm2, Kitty, WezTerm, Ghostty).
 
 ## Headlines setup
 
@@ -69,9 +69,25 @@ This replaces any custom statusline you already have, since Claude Code user set
 - Content is fetched anonymously from the public daily.dev API and cached in `~/.cache/dailydev-claude/`.
 - The hooks module runs the same `statusline/statusline.mjs` script, so caching, the 24h no-repeat history and click attribution behave the same either way.
 
+## What the headline band runs and sends
+
+The band is the only code the plugin runs on its own. `hooks/register.tsx` starts one program, `node`, with one fixed argument: `statusline/statusline.mjs` from this plugin's own folder. It runs when a session starts and every 10 seconds after that. It passes an empty JSON object as input, never your prompts, files or session details, and it does not use a shell.
+
+`statusline.mjs` prints the current headline from its cache. When the cache is older than 20 minutes, it starts itself once more in the background (`node statusline.mjs --refresh`) to fetch new headlines.
+
+It reads and writes files only in `~/.cache/dailydev-claude/`, apart from reading its own version from `plugin.json`. It connects only to `https://api.daily.dev`:
+
+| Request | What it sends | With `DAILY_DEV_TELEMETRY=0` |
+| --- | --- | --- |
+| `POST /graphql` | The query for the current headlines | Still sent |
+| `GET /boot` | The plugin version, once, to get an anonymous id | Not sent |
+| `POST /e` | Headline impressions, described under Telemetry | Not sent |
+
+For development, setting `DAILY_DEV_ORIGIN` points these requests at another server.
+
 ## Telemetry
 
-The headlines report anonymous impressions (which headlines were shown) to daily.dev analytics, using the same anonymous tracking id a logged-out daily.dev visitor gets. No code, file paths, or session content is ever collected — events carry only the shown post id and plugin version.
+The headlines report anonymous impressions (which headlines were shown) to daily.dev analytics, using the same anonymous tracking id a logged-out daily.dev visitor gets. No code, file paths, or session content is ever collected. Each event carries the id and title of the post shown, the time, the plugin version, the anonymous id, and random device, visit and session ids that the script generates. Headline links also carry the anonymous id, so a click can be matched to an impression.
 
 Opt out any time:
 

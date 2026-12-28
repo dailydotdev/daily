@@ -1,7 +1,6 @@
 ---
 name: daily-dev-content-strategy
 description: Build or update the content strategy for a daily.dev for Startups company page. Interviews the founder about their readers and what the team knows, reads the weekly intel, and saves a short strategy that the content ideas, content review and growth routine skills follow. Use when the user asks how to grow on daily.dev, what to post about in general, wants a content plan, or when a review says the strategy needs a change.
-allowed-tools: Bash
 ---
 
 # daily.dev content strategy

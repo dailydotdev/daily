@@ -2,7 +2,6 @@
 name: daily-dev-routine
 description: A recurring brief of what is worth reading on daily.dev for what the user is working on. Sets up a scheduled run, then each run picks a few posts from the user's feed, says why each matters to their work and links to it. Use when the user asks for a daily or weekly daily.dev brief, wants to set up the routine, or when a schedule runs this skill.
 argument-hint: "[daily or weekly] [optional focus, such as rust and postgres]"
-allowed-tools: Bash
 ---
 
 # daily.dev routine

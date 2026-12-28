@@ -2,7 +2,6 @@
 name: daily-dev-growth-routine
 description: The daily routine of a daily.dev for Startups company. Sets up a daily scheduled run, then each day reports how the company page and its posts did, how boosts are going and whether a post is due at the cadence the user chose. Use when the user asks for a daily daily.dev report, wants to set up the routine or a content cadence, or when a schedule runs this skill.
 argument-hint: "[squad handle] [cadence, such as 2 posts a week]"
-allowed-tools: Bash
 ---
 
 # daily.dev growth routine

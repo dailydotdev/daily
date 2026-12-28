@@ -2,7 +2,6 @@
 name: daily-dev-content-review
 description: Review a post before it goes on daily.dev for a daily.dev for Startups company. Checks whether developers' feeds are likely to give it limited reach and why, then reviews the draft, link or video script against the squad's weekly intel. Gives suggestions and leaves the writing to the author. Use before publishing any post to a daily.dev squad, and when the user asks for feedback on a draft, a link, a title or a script.
 argument-hint: "[path or URL of the draft or the article to share]"
-allowed-tools: Bash
 ---
 
 # daily.dev content review
