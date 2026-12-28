@@ -12,4 +12,4 @@ What you get:
 - **`developer-trends-ideas`**: turns your team's recent work into a post idea that fits what developers are reading.
 - **`developer-trends-review`**: checks whether daily.dev feeds are likely to limit a post's reach and compares it with the trends. It suggests changes and never rewrites your post.
 
-The trends are the same for everyone. Weekly trends on your own topics and publishing to a company page are part of daily.dev for Startups: https://daily.dev/startups
+The trends are the same for everyone. Weekly trends on your own topics are part of daily.dev for Startups: https://daily.dev/startups. Publishing to a company page is free.

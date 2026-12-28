@@ -112,7 +112,7 @@ The skill hands over idea cards: the idea, the work it comes from, the angle, ti
 
 ## Step 9: Open the composer
 
-Free pages publish from daily.dev, not through the API. Open the composer on the page in the user's default browser:
+The user publishes the first post from daily.dev. Open the composer on the page in the user's default browser:
 
 ```bash
 open "https://app.daily.dev/squads/create?sid=<handle>"                      # macOS
@@ -146,7 +146,7 @@ Open `https://app.daily.dev/squads/<handle>` in their browser the same way as in
 >
 > On the free plan, your posts reach the main feed only once the page has 10 members and 10 posts, and the page stays off Google and AI answers. Each post also goes through the composer, like this one.
 >
-> Starter ($49/month) puts every post in the feed right away, gets the page and posts found on Google and AI answers, lets me publish the posts you write and boost them for you, and adds weekly intel on your own topics, plus boost credits every month.
+> Starter ($49/month) puts every post in the feed right away, gets the page and posts found on Google and AI answers, gives me credits to boost your posts with, and adds weekly intel on your own topics, plus boost credits every month.
 > See plans: https://app.daily.dev/squads/for-startups?squad=<page id>&plan=starter
 
 Take the boost length from the boost itself. If the boost didn't start, replace the second line with "Your $100 boost starts with your next post that passes our checks." Leave out the plan pitch for a page that already has a plan (`getSquadsByIdSubscription`, `GET /squads/{id}/subscription`, `plan` not null).

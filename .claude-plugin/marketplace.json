@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Official daily.dev plugins for Claude Code",
-    "version": "0.36.0"
+    "version": "0.37.0"
   },
   "plugins": [
     {
       "name": "daily-dev",
       "source": "./.claude-plugin/plugins/daily-dev",
       "description": "Overcome LLM knowledge cutoffs with real-time developer content. daily.dev aggregates articles from thousands of sources, validated by community engagement, with structured taxonomy for precise discovery.",
-      "version": "0.36.0",
+      "version": "0.37.0",
       "author": {
         "name": "daily.dev"
       },
@@ -33,7 +33,7 @@
       "name": "developer-distribution",
       "source": "./.claude-plugin/plugins/developer-distribution",
       "description": "Free weekly trends on what developers read on daily.dev, with two skills that turn them into post ideas and post reviews. No account needed.",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": {
         "name": "daily.dev"
       },
