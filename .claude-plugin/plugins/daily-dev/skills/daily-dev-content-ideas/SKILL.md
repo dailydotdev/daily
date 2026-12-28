@@ -2,7 +2,6 @@
 name: daily-dev-content-ideas
 description: Find what a daily.dev for Startups company should publish next. Fetches the squad's weekly intel from daily.dev, looks at the team's recent work and shapes a post or video idea that developers will read. Use when the user asks what to write, post or make a video about, or wants help with a content idea.
 argument-hint: "[an idea you already have]"
-allowed-tools: Bash
 ---
 
 # daily.dev content ideas

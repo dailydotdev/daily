@@ -1,7 +1,6 @@
 ---
 name: daily-dev-onboarding
 description: Set up a daily.dev account from the agent. Connects the agent to a new or existing account with one link the user opens, learns what the user works on, then follows the right tags, sources and squads, sets their preferences and marks onboarding complete. Use when the user asks to set up, join, connect or personalize daily.dev, or pastes a prompt that points to this skill.
-allowed-tools: Bash
 ---
 
 # daily.dev onboarding
