@@ -6,7 +6,6 @@
   "author": { "name": "daily.dev" },
   "homepage": "https://daily.dev",
   "license": "AGPL-3.0-only",
-  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.daily.dev/mcp-server/",
   "supportUrl": "https://daily.dev/support",
   "privacyPolicyUrl": "https://daily.dev/privacy/",
