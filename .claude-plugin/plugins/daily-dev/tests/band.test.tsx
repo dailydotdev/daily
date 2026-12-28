@@ -22,6 +22,7 @@ function world(on: On, { feed = () => items(30), isOffline = () => false, env = 
   const requests: Request[] = [];
   on('session.start', (_$, e) => ({ cwd: e.cwd }));
   on('ui.render', () => ({ type: 'engine', ref: 0 }) as const);
+  on('fs.read', () => ({ value: JSON.stringify({ version: '1.2.3' }) }));
   on('process.run', () => { throw new Error('the band must not start a program'); });
   on('http.fetch', (_$, e) => {
     if (isOffline()) throw new Error('offline');
@@ -109,6 +110,7 @@ test('impressions are deduped and sent with the next refresh', async ($, on) => 
     event_name: 'impression',
     user_id: 'anon-1',
     app_platform: 'claude-code',
+    app_version: '1.2.3',
     target_type: 'post',
   });
 });

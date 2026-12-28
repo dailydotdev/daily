@@ -10,10 +10,6 @@ import { atom, read, update } from 'claude-code';
 import type { EngineInterface, Register } from 'claude-code';
 import type { Headline } from '../types';
 
-// Reported with impressions: the plugin version this band last changed in. Not
-// read from plugin.json, so that the band reads no files at all.
-const BAND_VERSION = '0.38.0';
-
 const MINUTE_MS = 60_000;
 const POLL_MS = 10_000;
 const ROTATE_MS = MINUTE_MS;
@@ -57,6 +53,17 @@ const cleanTitle = (title: string): string => {
     ? `${clean.slice(0, TITLE_MAX_CHARS - 1)}…`
     : clean;
 };
+
+async function pluginVersion($: EngineInterface): Promise<string> {
+  try {
+    const manifest = await $.fs.read(
+      `${$.plugin.root}/.claude-plugin/plugin.json`,
+    );
+    return JSON.parse(manifest).version ?? 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
 
 async function isTelemetryOn($: EngineInterface): Promise<boolean> {
   const value = await $.env.get('DAILY_DEV_TELEMETRY');
@@ -136,7 +143,7 @@ async function queueImpression(
     user_id: identity.userId,
     device_id: identity.deviceId,
     app_platform: 'claude-code',
-    app_version: BAND_VERSION,
+    app_version: await pluginVersion($),
     target_type: 'post',
     target_id: item.postId,
     feed_item_title: cleanTitle(item.title),
