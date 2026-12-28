@@ -1,7 +1,7 @@
 declare module 'claude-code' {
   interface PluginState {
     'daily-dev': {
-      /** Current headline, plain text (SGR codes and OSC 8 wrappers removed). */
+      /** Current headline: plain-text title and its click link. */
       headline?: { title: string; url?: string };
       /** User dismissed the band for this session. */
       bandHidden?: boolean;

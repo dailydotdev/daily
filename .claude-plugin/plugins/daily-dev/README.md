@@ -35,7 +35,7 @@ What you get:
 
 ## Headlines setup
 
-Nothing to set up. On Claude Code 2.1.275 or later the plugin ships a hooks module that shows the headline band as soon as the plugin is installed, with no edits to your `settings.json`. Your own `statusLine` setting, if you have one, keeps working alongside it. Press **Hide** on the band to dismiss it for the current session.
+Nothing to set up. On Claude Code 2.1.281 or later the plugin ships a hooks module that shows the headline band as soon as the plugin is installed, with no edits to your `settings.json`. Your own `statusLine` setting, if you have one, keeps working alongside it. Press **Hide** on the band to dismiss it for the current session.
 
 ### Upgrading from the old statusline
 
@@ -49,7 +49,7 @@ and Claude removes the old entry. If you prefer to do it by hand, delete the `st
 
 ### Older Claude Code
 
-Claude Code before 2.1.275 does not load the hooks module, so the band does not appear. The old setup still works there: run `/daily-dev:statusline` and Claude wires the script into `~/.claude/settings.json`, or point `statusLine` at the plugin's script yourself. The glob keeps it working across plugin updates:
+Claude Code before 2.1.281 does not load the hooks module, so the band does not appear. The old setup still works there: run `/daily-dev:statusline` and Claude wires the script into `~/.claude/settings.json`, or point `statusLine` at the plugin's script yourself. The glob keeps it working across plugin updates:
 
 ```json
 {
@@ -63,19 +63,13 @@ Claude Code before 2.1.275 does not load the hooks module, so the band does not 
 
 This replaces any custom statusline you already have, since Claude Code user settings hold a single `statusLine`.
 
-## Notes
-
-- Requires `node` on your PATH. Honors `NO_COLOR`.
-- Content is fetched anonymously from the public daily.dev API and cached in `~/.cache/dailydev-claude/`.
-- The hooks module runs the same `statusline/statusline.mjs` script, so caching, the 24h no-repeat history and click attribution behave the same either way.
-
 ## What the headline band runs and sends
 
-The band is the only code the plugin runs on its own. `hooks/register.tsx` starts one program, `node`, with one fixed argument: `statusline/statusline.mjs` from this plugin's own folder. It runs when a session starts and every 10 seconds after that. It passes an empty JSON object as input, never your prompts, files or session details, and it does not use a shell.
+The band is the only code the plugin runs on its own. It runs inside Claude Code (`hooks/register.tsx`) and starts no other program. It checks every 10 seconds whether the headline should change, and fetches new headlines every 20 minutes. Press **Hide** and it stops for the session.
 
-`statusline.mjs` prints the current headline from its cache. When the cache is older than 20 minutes, it starts itself once more in the background (`node statusline.mjs --refresh`) to fetch new headlines.
+It reads the plugin's own version from `plugin.json` and the `DAILY_DEV_TELEMETRY` environment variable. It never reads your prompts, your files or the conversation. Headlines, the anonymous id and unsent impressions are kept in the plugin's own store, which Claude Code manages.
 
-It reads and writes files only in `~/.cache/dailydev-claude/`, apart from reading its own version from `plugin.json`. It connects only to `https://api.daily.dev`:
+It connects only to `https://api.daily.dev`:
 
 | Request | What it sends | With `DAILY_DEV_TELEMETRY=0` |
 | --- | --- | --- |
@@ -83,11 +77,11 @@ It reads and writes files only in `~/.cache/dailydev-claude/`, apart from readin
 | `GET /boot` | The plugin version, once, to get an anonymous id | Not sent |
 | `POST /e` | Headline impressions, described under Telemetry | Not sent |
 
-For development, setting `DAILY_DEV_ORIGIN` points these requests at another server.
+On older versions of Claude Code, the optional `statusLine` setup above runs `statusline/statusline.mjs` with `node` instead. It makes the same requests, keeps its cache in `~/.cache/dailydev-claude/` and honors `NO_COLOR`. The band never runs that script. If you no longer use the old setup, you can delete that folder.
 
 ## Telemetry
 
-The headlines report anonymous impressions (which headlines were shown) to daily.dev analytics, using the same anonymous tracking id a logged-out daily.dev visitor gets. No code, file paths, or session content is ever collected. Each event carries the id and title of the post shown, the time, the plugin version, the anonymous id, and random device, visit and session ids that the script generates. Headline links also carry the anonymous id, so a click can be matched to an impression.
+The headlines report anonymous impressions (which headlines were shown) to daily.dev analytics, using the same anonymous tracking id a logged-out daily.dev visitor gets. No code, file paths, or session content is ever collected. Each event carries the id and title of the post shown, the time, the plugin version, the anonymous id, and random device, visit and session ids that the plugin generates. Headline links also carry the anonymous id, so a click can be matched to an impression.
 
 Opt out any time:
 

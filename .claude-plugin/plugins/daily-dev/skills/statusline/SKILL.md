@@ -3,22 +3,22 @@ name: statusline
 description: Fix or set up the daily.dev headlines in Claude Code. Use when the user sees the daily.dev headline twice, wants the old statusline entry removed after upgrading, asks to enable/disable the daily.dev statusline, or the headlines are not showing after installing the plugin.
 ---
 
-Since plugin version 0.7.0 the headlines come from a hooks module (`hooks/register.tsx`) that Claude Code 2.1.275 or later loads automatically: a band above the prompt, with no `settings.json` edits. Older plugin versions wired the same script into `statusLine` in `~/.claude/settings.json`. This skill cleans up that old entry, and sets it up only as a fallback on Claude Code versions that cannot load the hooks module.
+Since plugin version 0.7.0 the headlines come from a hooks module (`hooks/register.tsx`) that Claude Code 2.1.281 or later loads automatically: a band above the prompt, with no `settings.json` edits. Older plugin versions wired a script, `statusline/statusline.mjs`, into `statusLine` in `~/.claude/settings.json`. This skill cleans up that old entry, and sets it up only as a fallback on Claude Code versions that cannot load the hooks module.
 
 First, find out which case applies:
 
-1. Run `claude --version` and compare with 2.1.275.
+1. Run `claude --version` and compare with 2.1.281.
 2. Read `~/.claude/settings.json` (treat a missing file as `{}`) and look for a `statusLine` key whose `command` references `statusline/statusline.mjs`. That is the legacy daily.dev entry.
 
-## Claude Code 2.1.275 or later
+## Claude Code 2.1.281 or later
 
 The hooks module shows the headlines on its own.
 
 - If the legacy entry is present, remove the `statusLine` key and tell the user that was why the headline showed twice. If `statusLine` points somewhere else, leave it alone.
-- If no headline is showing at all: check that `node` is on PATH, that the plugin is enabled in `/plugin`, and that the user has started a new session since installing. The band can also be hidden for the session with its **Hide** button; a new session brings it back.
+- If no headline is showing at all: check that the plugin is enabled in `/plugin`, that `https://api.daily.dev` is reachable, and that the user has started a new session since installing. The band can also be hidden for the session with its **Hide** button; a new session brings it back.
 - Do not add a `statusLine` entry on these versions.
 
-## Claude Code before 2.1.275
+## Claude Code before 2.1.281
 
 The hooks module does not load here, so wire the script into settings as before.
 
@@ -48,5 +48,5 @@ Remove the `statusLine` key from `~/.claude/settings.json` if its command refere
 
 ## Notes
 
-- Requires `node` on PATH.
+- The hooks module needs no `node`. The `statusLine` fallback does.
 - Anonymous impression telemetry can be disabled with `DAILY_DEV_TELEMETRY=0` in the environment; mention this if the user asks about privacy (full details in the plugin README).
