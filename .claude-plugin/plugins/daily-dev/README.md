@@ -67,7 +67,7 @@ This replaces any custom statusline you already have, since Claude Code user set
 
 The band is the only code the plugin runs on its own. It runs inside Claude Code (`hooks/register.tsx`) and starts no other program. It checks every 10 seconds whether the headline should change, and fetches new headlines every 20 minutes. Press **Hide** and it stops for the session.
 
-It reads the plugin's own version from `plugin.json` and the `DAILY_DEV_TELEMETRY` environment variable. It never reads your prompts, your files or the conversation. Headlines, the anonymous id and unsent impressions are kept in the plugin's own store, which Claude Code manages.
+It reads one environment variable, `DAILY_DEV_TELEMETRY`. It reads no files, and never your prompts or the conversation. Headlines, the anonymous id and unsent impressions are kept in the plugin's own store, which Claude Code manages.
 
 It connects only to `https://api.daily.dev`:
 
@@ -81,7 +81,7 @@ On older versions of Claude Code, the optional `statusLine` setup above runs `st
 
 ## Telemetry
 
-The headlines report anonymous impressions (which headlines were shown) to daily.dev analytics, using the same anonymous tracking id a logged-out daily.dev visitor gets. No code, file paths, or session content is ever collected. Each event carries the id and title of the post shown, the time, the plugin version, the anonymous id, and random device, visit and session ids that the plugin generates. Headline links also carry the anonymous id, so a click can be matched to an impression.
+The headlines report anonymous impressions (which headlines were shown) to daily.dev analytics, using the same anonymous tracking id a logged-out daily.dev visitor gets. No code, file paths, or session content is ever collected. Each event carries the id and title of the post shown, the time, the version of the band, the anonymous id, and random device, visit and session ids that the plugin generates. Headline links also carry the anonymous id, so a click can be matched to an impression.
 
 Opt out any time:
 
