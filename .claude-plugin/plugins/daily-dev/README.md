@@ -74,7 +74,7 @@ It connects only to `https://api.daily.dev`:
 | Request | What it sends | With `DAILY_DEV_TELEMETRY=0` |
 | --- | --- | --- |
 | `POST /graphql` | The query for the current headlines | Still sent |
-| `GET /boot` | The plugin version, once, to get an anonymous id | Not sent |
+| `GET /boot` | Nothing about you; sent once, to get an anonymous id | Not sent |
 | `POST /e` | Headline impressions, described under Telemetry | Not sent |
 
 On older versions of Claude Code, the optional `statusLine` setup above runs `statusline/statusline.mjs` with `node` instead. It makes the same requests, keeps its cache in `~/.cache/dailydev-claude/` and honors `NO_COLOR`. The band never runs that script. If you no longer use the old setup, you can delete that folder.

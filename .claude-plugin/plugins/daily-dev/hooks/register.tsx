@@ -73,13 +73,11 @@ async function isTelemetryOn($: EngineInterface): Promise<boolean> {
 // /boot mints the same anonymous id a logged-out daily.dev visitor gets.
 async function ensureIdentity($: EngineInterface): Promise<void> {
   if (await $.store.get('identity')) return;
-  const version = await pluginVersion($);
   let userId: string | undefined;
   try {
-    const res = await $.http.fetch(
-      `https://api.daily.dev/boot?v=claude-code-${version}`,
-      { headers: { app: 'claude-code' } },
-    );
+    const res = await $.http.fetch('https://api.daily.dev/boot', {
+      headers: { app: 'claude-code' },
+    });
     userId = JSON.parse(res.text)?.user?.id;
   } catch {
     // offline first run: fall back to a local id
