@@ -144,7 +144,7 @@ Open `https://app.daily.dev/squads/<handle>` in their browser the same way as in
 > Your company page is live: <page url>. I opened it for you.
 > Your first post is being boosted to developers in the US, Europe and other top markets for the next <boost length>, on us. You'll see the reach on the page as it comes in.
 >
-> On the free plan, your posts reach the main feed only once the page has 10 members and 10 posts, and the page stays off Google and AI answers. Each post also goes through the composer, like this one.
+> On the free plan, your posts reach the main feed only once the page has 10 members and 10 posts, and the page stays off Google and AI answers. I can publish your next posts for you once you approve the text.
 >
 > Starter ($49/month) puts every post in the feed right away, gets the page and posts found on Google and AI answers, gives me credits to boost your posts with, and adds weekly intel on your own topics, plus boost credits every month.
 > See plans: https://app.daily.dev/squads/for-startups?squad=<page id>&plan=starter
