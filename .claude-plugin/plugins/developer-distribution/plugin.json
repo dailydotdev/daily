@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "developer-distribution",
+  "displayName": "Developer Distribution",
+  "version": "0.1.3",
+  "description": "Free weekly trends on what developers read on daily.dev, with two skills that turn them into post ideas and post reviews. No account needed.",
+  "author": {
+    "name": "daily.dev"
+  },
+  "homepage": "https://daily.dev/startups",
+  "repository": "https://github.com/dailydotdev/daily",
+  "license": "AGPL-3.0-only",
+  "privacyPolicyUrl": "https://daily.dev/privacy/",
+  "termsOfServiceUrl": "https://daily.dev/tos/"
+}
