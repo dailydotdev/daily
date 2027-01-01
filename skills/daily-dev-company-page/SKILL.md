@@ -23,7 +23,7 @@ The other skills this one uses (daily-dev-onboarding, daily-dev-profile, daily-d
 Use whichever access you already have:
 
 1. The daily.dev MCP tools are available: use them. Each call below names the tool and its REST endpoint.
-2. Otherwise, a token is in `DAILY_DEV_TOKEN` or the OS secure storage, as the daily.dev skill describes: call `https://api.daily.dev/public/v1` with `Authorization: Bearer $DAILY_DEV_TOKEN`.
+2. Otherwise, a token is in `DAILY_DEV_TOKEN` or the OS secure storage, as the daily-dev skill describes: call `https://api.daily.dev/public/v1` with `Authorization: Bearer $DAILY_DEV_TOKEN`.
 3. Neither: connect with step 2 of the daily-dev-onboarding skill (one link, a code to check, a stored token), with one change: ask for the link with `intent` set to `company`, so the page tells the user why they are signing up:
 
    ```bash
@@ -77,7 +77,7 @@ Show the page in one block:
 - **Website**: the company's site, linked from the page.
 - **Category**: a slug such as `devtools` or `ai`.
 - **Logo**: a square image, 512x512 px (1:1), the logomark on a solid background. Prefer the site's logo or the GitHub organization avatar over a favicon.
-- **Cover**: a wide banner, 1500x300 px (5:1), with no text near the edges and the bottom-left corner clear for the logo. The daily.dev skill's Images section has the details. Crop a wider or taller image to 5:1 before uploading.
+- **Cover**: a wide banner, 1500x300 px (5:1), with no text near the edges and the bottom-left corner clear for the logo. The daily-dev skill's Images section has the details. Crop a wider or taller image to 5:1 before uploading.
 
 Create it after their OK. If they change something, update the block and ask again.
 

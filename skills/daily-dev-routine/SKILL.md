@@ -15,7 +15,7 @@ $ARGUMENTS
 
 The arguments give the cadence (`daily` or `weekly`) and an optional focus. A scheduled run always passes the cadence.
 
-Use the daily.dev MCP server (`https://api.daily.dev/mcp`) if its tools are available. Otherwise call `https://api.daily.dev/public/v1` with the API token, as the daily.dev skill describes. If there is no token, or a call returns 401, the token is missing or has expired: tell the user to run the daily-dev-onboarding skill to reconnect, and stop.
+Use the daily.dev MCP server (`https://api.daily.dev/mcp`) if its tools are available. Otherwise call `https://api.daily.dev/public/v1` with the API token, as the daily-dev skill describes. If there is no token, or a call returns 401, the token is missing or has expired: tell the user to run the daily-dev-onboarding skill to reconnect, and stop.
 
 ## Set up the routine
 
