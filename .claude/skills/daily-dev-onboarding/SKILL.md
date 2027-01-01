@@ -18,7 +18,7 @@ If a command is refused, by the user or by your client's permission checks, don'
 
 If the daily.dev MCP tools are available or `DAILY_DEV_TOKEN` is set, the user already has an account connected. Skip to step 3 and treat it as an existing account.
 
-Don't search the OS secure storage for a token. If the user says they connected daily.dev on this machine before, resolve the token as the daily.dev skill describes ("Resolving the API token"). Otherwise go to step 2: the link connects an existing account as well as a new one.
+Don't search the OS secure storage for a token. If the user says they connected daily.dev on this machine before, resolve the token as the daily-dev skill describes ("Resolving the API token"). Otherwise go to step 2: the link connects an existing account as well as a new one.
 
 ## Step 2: Connect
 
@@ -60,7 +60,7 @@ Don't search the OS secure storage for a token. If the user says they connected 
    ```
 
    - `pending`: keep waiting.
-   - `claimed`: the response carries `apiToken` and `isNewUser`. The token is returned once, on the first poll that sees the claim. Set `DAILY_DEV_TOKEN` for this session first, then store the token in the OS secure storage exactly as the daily.dev skill describes (service `daily-dev-api`). Tell the user it is stored, that it lasts 90 days and that they can revoke it at https://daily.dev/settings/api. If storing it fails or is refused, carry on with the session token and tell them it was not saved, so the other daily.dev skills will ask them to connect again.
+   - `claimed`: the response carries `apiToken` and `isNewUser`. The token is returned once, on the first poll that sees the claim. Set `DAILY_DEV_TOKEN` for this session first, then store the token in the OS secure storage exactly as the daily-dev skill describes (service `daily-dev-api`). Tell the user it is stored, that it lasts 90 days and that they can revoke it at https://daily.dev/settings/api. If storing it fails or is refused, carry on with the session token and tell them it was not saved, so the other daily.dev skills will ask them to connect again.
    - `claimed` without `apiToken`: the token was already handed out and is gone. Start again from 1.
    - `expired`: the link ran out after an hour. Start again from 1.
 

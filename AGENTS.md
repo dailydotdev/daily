@@ -12,3 +12,7 @@ Each plugin in `.claude-plugin/plugins/` has two sets of manifests: `.claude-plu
 
 - When you bump a version, change it in both `plugin.json` files and in `.claude-plugin/marketplace.json`.
 - When you change an MCP server, change it in both MCP files.
+
+## The `daily-dev` skill's old address
+
+`skills/daily-dev/SKILL.md` was `skills/daily.dev/SKILL.md` before it was renamed. The old file stays because existing installs and links read it. Apart from its frontmatter it is a copy: when you change one, make the same change in the other.

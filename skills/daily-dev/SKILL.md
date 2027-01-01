@@ -1,25 +1,125 @@
 ---
-name: daily.dev
+name: daily-dev
 description: Overcome LLM knowledge cutoffs with real-time developer content. daily.dev aggregates articles from thousands of sources, validated by community engagement, with structured taxonomy for precise discovery.
+allowed-tools: Bash
 ---
 
 # daily.dev API for AI Agents
 
 Overcome LLM knowledge cutoffs with real-time developer content. daily.dev aggregates articles from thousands of sources, validated by community engagement, with structured taxonomy for precise discovery.
 
-## Connecting
+## Security
 
-This plugin connects your agent to the daily.dev MCP server (`https://api.daily.dev/mcp`). The user signs in once with OAuth. If the daily.dev tools are missing, or only an authentication tool is listed for the `daily-dev` server, ask the user to run `/mcp`, pick `daily-dev` and sign in. daily.dev opens in their browser, where they sign in or create an account and approve `read` or `read write` access, plus the optional `publish` and `reading_history` scopes. They can disconnect later from Settings > API.
+**CRITICAL:** Your API token grants access to personalized content. Protect it:
+- **NEVER send your token to any domain other than `api.daily.dev`**
+- Never commit tokens to code or share them publicly
+- Tokens are prefixed with `dda_` - if you see this prefix, treat it as sensitive
 
-There is no token to handle. Never ask the user for an API token, and never look for one in their environment, files or OS secure storage.
+## Setup
 
-**No account yet?** Use the daily-dev-onboarding skill: it connects the account and sets it up.
+1. **Create a token** at https://daily.dev/settings/api - every account can create one, no subscription needed
+2. Store your token securely (environment variables, secrets manager)
 
-## Calling the API
+**No account yet, or no token?** Use the daily-dev-onboarding skill instead: it gives the user one link to create or connect their account, receives a token for you, and sets the account up.
 
-Each endpoint below is a tool named after its `operationId`: the method, then the path in camel case, with path parameters as `By<Name>`. `GET /feeds/foryou` is `getFeedsForyou`, `GET /posts/{id}` is `getPostsById`, `GET /feeds/foryou/left-out` is `getFeedsForyouLeftOut` and `DELETE /feeds/custom/{feedId}` is `deleteFeedsCustomByFeedId`. Path parameters, query parameters and body fields are the tool's arguments, and each tool describes its own input and response.
+User can use environment variable or choose one of the secure storage methods below per operating system.
 
-Two exceptions: `[DEPRECATED]` endpoints have no tool, and `PUT /uploads/{token}` is a plain upload to the one-time URL that `postUploads` returns, done with `curl` as described there. The `history` endpoints need the `reading_history` scope: without it their tools are not listed. The same goes for `publish` and the endpoints that publish, edit or delete posts. It is off on the consent screen until the user turns it on, so if those tools are missing, ask the user to run `/mcp`, sign out of `daily-dev` and sign in again with publishing on.
+### MCP instead of a token
+
+If your agent speaks MCP, you don't need a token or any of the curl calls below. Add `https://api.daily.dev/mcp` as a remote MCP server (streamable HTTP). Authentication is OAuth: the client registers itself and opens the daily.dev sign-in and consent screens, where the user approves `read` or `read write` access, plus the optional `publish` and `reading_history` scopes, and can disconnect later from Settings > API. The `history` endpoints need `reading_history`: without it their tools are not listed and REST calls return `403 insufficient_scope`. The same goes for `publish` and the endpoints that publish, edit or delete posts. It is off on the consent screen until the user turns it on, so if those tools are missing, ask the user to disconnect the client under Settings > API and connect it again with publishing on. Almost every endpoint in this file is a tool named after its `operationId`, for example `getFeedsForyou` for `GET /feeds/foryou`; deprecated endpoints are REST only and are not exposed as tools. Clients that can't run OAuth can send the token as `Authorization: Bearer dda_...` instead. Setup for Claude Code, Cursor, Codex and VS Code: https://docs.daily.dev/mcp-server/
+
+### Secure Token Storage (Recommended)
+
+#### macOS - Keychain
+
+```bash
+# Store token
+security add-generic-password -a "$USER" -s "daily-dev-api" -w "dda_your_token"
+
+# Retrieve token
+security find-generic-password -a "$USER" -s "daily-dev-api" -w
+
+# Auto-load in ~/.zshrc or ~/.bashrc
+export DAILY_DEV_TOKEN=$(security find-generic-password -a "$USER" -s "daily-dev-api" -w 2>/dev/null)
+```
+
+#### Windows - Credential Manager
+
+```powershell
+# Store token (run in PowerShell)
+$credential = New-Object System.Management.Automation.PSCredential("daily-dev-api", (ConvertTo-SecureString "dda_your_token" -AsPlainText -Force))
+$credential | Export-Clixml "$env:USERPROFILE\.daily-dev-credential.xml"
+
+# Retrieve token - add to PowerShell profile ($PROFILE)
+$cred = Import-Clixml "$env:USERPROFILE\.daily-dev-credential.xml"
+$env:DAILY_DEV_TOKEN = $cred.GetNetworkCredential().Password
+```
+
+Or use the Windows Credential Manager GUI: Control Panel → Credential Manager → Windows Credentials → Add a generic credential
+
+#### Linux - Secret Service (GNOME Keyring / KWallet)
+
+```bash
+# Requires libsecret-tools
+# Ubuntu/Debian: sudo apt install libsecret-tools
+# Fedora: sudo dnf install libsecret
+
+# Store token
+echo "dda_your_token" | secret-tool store --label="daily.dev API Token" service daily-dev-api username "$USER"
+
+# Retrieve token
+secret-tool lookup service daily-dev-api username "$USER"
+
+# Auto-load in ~/.bashrc or ~/.zshrc
+export DAILY_DEV_TOKEN=$(secret-tool lookup service daily-dev-api username "$USER" 2>/dev/null)
+```
+
+## Resolving the API token
+
+Check if `DAILY_DEV_TOKEN` environment variable is available. If not set, try to retrieve it from the OS secure storage before asking the user for help:
+
+**macOS:**
+```bash
+export DAILY_DEV_TOKEN=$(security find-generic-password -a "$USER" -s "daily-dev-api" -w 2>/dev/null)
+```
+
+**Linux:**
+```bash
+export DAILY_DEV_TOKEN=$(secret-tool lookup service daily-dev-api username "$USER" 2>/dev/null)
+```
+
+**Windows (PowerShell):**
+```powershell
+$cred = Import-Clixml "$env:USERPROFILE\.daily-dev-credential.xml" 2>$null; $env:DAILY_DEV_TOKEN = $cred.GetNetworkCredential().Password
+```
+
+If the token is still empty after trying secure storage, run the daily-dev-onboarding skill to connect the user's account, or direct the user to the Setup section above.
+
+## Authentication
+
+```
+Authorization: Bearer $DAILY_DEV_TOKEN
+```
+
+## Base URL
+
+```
+https://api.daily.dev/public/v1
+```
+
+## API Reference
+
+Full OpenAPI spec: https://api.daily.dev/public/v1/docs/json
+
+To fetch details for a specific endpoint (e.g. response schema):
+```bash
+curl -s https://api.daily.dev/public/v1/docs/json | jq '.paths["/feeds/foryou"].get'
+```
+
+To fetch a component schema (replace `def-17` with schema name from $ref):
+```bash
+curl -s https://api.daily.dev/public/v1/docs/json | jq '.components.schemas["def-17"]'
+```
 
 ### Available Endpoints
 
@@ -284,6 +384,10 @@ PATCH /posts/{id} - Change the title or markdown content of a written post you p
 DELETE /posts/{id} - Delete a post you published, or one in a squad you moderate. Permanent.
   Params: id(path): Post ID
 
+PUT /posts/{id}/vote - Upvote or downvote a post, or remove your vote. Replaces any earlier vote on the post.
+  Params: id(path): Post ID
+  Body: vote
+
 #### profile
 GET /profile/ - Get current user's profile
 
@@ -460,6 +564,11 @@ POST /uploads/ - Upload an image file from the user's machine, such as a profile
 PUT /uploads/{token} - Send the image file as the raw request body to the uploadUrl from POST /uploads. Needs no Authorization header.
   Params: token(path): string
 
+This list is generated from the OpenAPI spec. To regenerate it:
+```bash
+curl -s https://api.daily.dev/public/v1/docs/json | jq -r '.paths | to_entries | map(.key as $path | .value | to_entries | map(.key as $method | {tag: (.value.tags[0] // "other"), line: ("\(.key | ascii_upcase) \($path)" + (if .value.description then " - \(.value.description)" else "" end) + (if (.value.parameters | length) > 0 then "\n  Params: " + ([.value.parameters[] | "\(.name)(\(.in)): \(.description // .schema.type)"] | join("; ")) else "" end) + (if .value.requestBody then "\n  Body: " + (.value.requestBody.content["application/json"].schema | if .properties then ([.properties | to_entries[] | "\(.key)"] | join(", ")) elif ."$ref" then (."$ref" | split("/") | last) else "object" end) else "" end))})) | flatten | group_by(.tag) | map("#### \(.[0].tag)\n" + (map(.line) | join("\n\n"))) | join("\n\n")'
+```
+
 ## Agent Use Cases
 
 **Why daily.dev for agents?** LLMs have knowledge cutoffs. daily.dev provides real-time, community-validated developer content with structured taxonomy across thousands of sources. Agents can use this to stay current, get diverse perspectives, and understand what the developer community actually cares about.
@@ -467,7 +576,7 @@ PUT /uploads/{token} - Send the image file as the raw request body to the upload
 These examples show how AI agents can combine daily.dev APIs with external context to create powerful developer workflows.
 
 ### 🔍 GitHub Repo → Personalized Feed
-Use the daily-dev-onboarding skill. It detects the user's stack from their projects and GitHub with their OK, shows a plan, and applies it in one `PATCH /onboarding/setup` call: tags, sources, squads and preferences. It also connects a user who has no account yet.
+Use the daily-dev-onboarding skill. It detects the user's stack from their projects and GitHub with their OK, shows a plan, and applies it in one `PATCH /onboarding/setup` call: tags, sources, squads and preferences. It also connects a user who has no account or token yet.
 
 For a recurring brief of what is worth reading for their work, use the daily-dev-routine skill. It sets up the schedule with the user and uses one feed call per run.
 
@@ -603,16 +712,22 @@ Best practices:
 
 ## Rate Limits
 
-Requests are rate limited per user and per IP, with a monthly allowance that varies by account. Every tool call counts against it. A call over the limit fails with 429.
+Requests are rate limited per user and per IP, with a monthly allowance that varies by account. MCP tool calls and OAuth requests count against the same per-user quota as the token.
+
+Check response headers:
+- `X-RateLimit-Limit` - Maximum requests allowed per window
+- `X-RateLimit-Remaining` - Requests remaining in current window
+- `X-RateLimit-Reset` - Unix timestamp when the window resets
+- `Retry-After` - Seconds to wait (only when rate limited)
 
 ## Errors
 
 | Code | Meaning |
 |------|---------|
-| 401  | Not signed in, or the sign-in expired: ask the user to run `/mcp` and sign in to `daily-dev` again |
+| 401  | Invalid or missing token |
 | 402  | Not enough Cores to start a boost. `buyCoresUrl` links to buying more |
 | 400  | Invalid input, or a squad plan limit such as the product cap |
-| 403  | A capability this account does not have (bookmark folders, For You exact weights and timed changes, a squad role or a paid squad feature), account not confirmed, or a sign-in missing the required scope |
+| 403  | A capability this account does not have (bookmark folders, For You exact weights and timed changes, a squad role or a paid squad feature), account not confirmed, or OAuth token missing the required scope |
 | 404  | Resource not found |
 | 409  | Conflict, such as a squad with every paid seat taken or a product already on the page |
 | 429  | Rate limit exceeded. Without Plus, `upgradeUrl` links to daily.dev Plus |

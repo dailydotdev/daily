@@ -21,10 +21,12 @@ claude plugin install daily-dev@daily.dev
 
 Skills are now under `/daily-dev:`, for example `/daily-dev:trends`. If you added `https://api.daily.dev/mcp` to Claude Code yourself, you can remove that server: the plugin brings its own.
 
+In 0.39.0 the main skill was renamed from `daily.dev` to `daily-dev`, because skill names cannot contain a dot. The command is now `/daily-dev:daily-dev`.
+
 What you get:
 
 - **daily.dev MCP server** — the plugin connects Claude Code to `https://api.daily.dev/mcp`, with OAuth sign-in. Every skill below uses it.
-- **daily.dev skill** — query feeds, search posts, and pull personalized content from your daily.dev account. Works with any daily.dev account.
+- **`/daily-dev:daily-dev` skill** — query feeds, search posts, and pull personalized content from your daily.dev account. Works with any daily.dev account.
 - **`/daily-dev:daily-dev-ask` skill** — answers technical questions from daily.dev's knowledge base, with links to the articles it used.
 - **`/daily-dev:trends` skill** — today's curated headlines and most-upvoted posts, no token needed.
 - **`/daily-dev:daily-dev-onboarding` skill** — sets up your daily.dev account from the agent: sign in or create the account, then tags, sources, squads and preferences based on what you work on.

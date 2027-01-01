@@ -17,7 +17,7 @@ $ARGUMENTS
 
 ## Step 1: Get the intel
 
-Use the daily.dev MCP server (`https://api.daily.dev/mcp`) if its tools are available. Otherwise call `https://api.daily.dev/public/v1` with the API token, as the daily.dev skill describes (`DAILY_DEV_TOKEN`, or the token stored in the OS secure storage). Each call below names the MCP tool and its REST endpoint: use the one that matches the access you have. If there is neither, or a call returns 401, connect the account with step 2 of the daily-dev-onboarding skill: it gives the user one link and stores a token for you. Adding the MCP server also works (setup: https://docs.daily.dev/mcp-server/), but don't require it.
+Use the daily.dev MCP server (`https://api.daily.dev/mcp`) if its tools are available. Otherwise call `https://api.daily.dev/public/v1` with the API token, as the daily-dev skill describes (`DAILY_DEV_TOKEN`, or the token stored in the OS secure storage). Each call below names the MCP tool and its REST endpoint: use the one that matches the access you have. If there is neither, or a call returns 401, connect the account with step 2 of the daily-dev-onboarding skill: it gives the user one link and stores a token for you. Adding the MCP server also works (setup: https://docs.daily.dev/mcp-server/), but don't require it.
 
 1. Find the company page with `getSquads` (`GET /squads/`): the squad the user admins or moderates that is a company page, or where they hold a paid seat. If there are several, ask the user which company this is for.
 2. Call `getSquadsByIdIntel` (`GET /squads/{id}/intel`) with the squad's ID or handle and read its `markdown`.
